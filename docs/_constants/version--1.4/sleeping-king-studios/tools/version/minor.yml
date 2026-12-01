@@ -1,0 +1,9 @@
+---
+name: SleepingKingStudios::Tools::Version::MINOR
+parent_path: sleeping-king-studios/tools/version
+slug: minor
+short_description: Minor version.
+value: '4'
+data_path: sleeping-king-studios/tools/version/minor
+version: '1.4'
+checksum: zC0kOd83uB1RfKcuE/SyeQ==

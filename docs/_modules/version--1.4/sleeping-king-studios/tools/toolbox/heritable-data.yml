@@ -1,0 +1,19 @@
+---
+name: SleepingKingStudios::Tools::Toolbox::HeritableData
+slug: heritable-data
+type: module
+files:
+- lib/sleeping_king_studios/tools/toolbox/heritable_data.rb
+parent_path: sleeping-king-studios/tools/toolbox
+short_description: Mixin to allow defining subclasses of Data classes.
+class_methods:
+- name: define
+  path: sleeping-king-studios/tools/toolbox/heritable-data/c-define
+  slug: define
+  inherited: false
+defined_modules:
+- name: ClassMethods
+  slug: class-methods
+data_path: sleeping-king-studios/tools/toolbox/heritable-data
+version: '1.4'
+checksum: kEoNO4zoVTXGiY6nIUj4xQ==
