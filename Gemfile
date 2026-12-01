@@ -13,9 +13,9 @@ group :development, :test do
   gem 'rake', '~> 13.2'
   gem 'rspec', '~> 3.13'
   gem 'rspec-sleeping_king_studios', '~> 2.8.5'
-  gem 'rubocop', '~> 1.92'
+  gem 'rubocop', '~> 1.93'
   gem 'rubocop-rake', '~> 0.7', '>= 0.7.1'
-  gem 'rubocop-rspec', '~> 3.10'
+  gem 'rubocop-rspec', '~> 3.11'
   gem 'simplecov', '~> 0.22'
   gem 'thor', '~> 1.4'
 end
