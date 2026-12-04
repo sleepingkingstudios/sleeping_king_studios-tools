@@ -38,7 +38,7 @@ To ensure that [message definitions](./tools/messages) are loaded, call the `Sle
   ```ruby
   module Space
     @initializer = SleepingKingStudios::Tools::Toolbox::Initializer.new do
-      SleepingKingStudios::Tools::Toolbox.initializer.call
+      SleepingKingStudios::Tools.initializer.call
     end
   end
   ```
