@@ -21,6 +21,7 @@ group :development, :test do
 end
 
 group :docs do
+  gem 'bigdecimal', '~> 4.1'
   gem 'logger', '~> 1.7'
 
   gem 'jekyll', '~> 4.3'
