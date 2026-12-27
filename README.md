@@ -11,7 +11,7 @@ A library of utility services and concerns to expand the functionality of core c
 
 ## About
 
-SleepingKingStudios::Tools is tested against MRI Ruby 3.2 through 4.0.
+SleepingKingStudios::Tools is tested against MRI Ruby 3.3 through 4.0.
 
 ### Documentation
 
