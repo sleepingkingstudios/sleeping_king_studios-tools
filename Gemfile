@@ -16,7 +16,7 @@ group :development, :test do
   gem 'rubocop', '~> 1.93'
   gem 'rubocop-rake', '~> 0.7', '>= 0.7.1'
   gem 'rubocop-rspec', '~> 3.11'
-  gem 'simplecov', '~> 0.22'
+  gem 'simplecov', '~> 1.3'
   gem 'thor', '~> 1.4'
 end
 

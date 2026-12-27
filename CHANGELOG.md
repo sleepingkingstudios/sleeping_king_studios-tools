@@ -2,6 +2,8 @@
 
 ## 1.4.0
 
+Dropped support for Ruby 3.2 and below.
+
 ### Heritable Data
 
 Refactored `HeritableData` internals.

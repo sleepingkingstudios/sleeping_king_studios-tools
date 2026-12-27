@@ -514,9 +514,9 @@ RSpec.describe SleepingKingStudios::Tools::ArrayTools do
         end
 
         klass.define_method :each do |&block|
-          # :nocov:
+          # simplecov:disable
           data.each(&block)
-          # :nocov:
+          # simplecov:enable
         end
       end
 
@@ -688,6 +688,17 @@ RSpec.describe SleepingKingStudios::Tools::ArrayTools do
       end
 
       describe 'with :last_separator => " or "' do
+        let(:expected) { "#{mapped[0...-1].join(', ')}, or #{mapped.last}" }
+
+        it 'returns the items joined by commas and the last value preceded ' \
+           'by "or"' \
+        do
+          expect(array_tools.humanize_list values, last_separator: ' or ')
+            .to be == expected
+        end
+      end
+
+      describe 'with :last_separator => ", or "' do
         let(:expected) { "#{mapped[0...-1].join(', ')}, or #{mapped.last}" }
 
         it 'returns the items joined by commas and the last value preceded ' \
