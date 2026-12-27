@@ -514,9 +514,9 @@ RSpec.describe SleepingKingStudios::Tools::ArrayTools do
         end
 
         klass.define_method :each do |&block|
-          # :nocov:
+          # simplecov:disable
           data.each(&block)
-          # :nocov:
+          # simplecov:enable
         end
       end
 

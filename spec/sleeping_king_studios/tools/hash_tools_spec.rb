@@ -900,27 +900,27 @@ RSpec.describe SleepingKingStudios::Tools::HashTools do
         end
 
         klass.define_method :count do
-          # :nocov:
+          # simplecov:disable
           data.count
-          # :nocov:
+          # simplecov:enable
         end
 
         klass.define_method :each do |&block|
-          # :nocov:
+          # simplecov:disable
           data.each(&block)
-          # :nocov:
+          # simplecov:enable
         end
 
         klass.define_method :each_key do |&block|
-          # :nocov:
+          # simplecov:disable
           data.each_key(&block)
-          # :nocov:
+          # simplecov:enable
         end
 
         klass.define_method :each_pair do |&block|
-          # :nocov:
+          # simplecov:disable
           data.each_pair(&block)
-          # :nocov:
+          # simplecov:enable
         end
 
         klass.define_method :key? do |key|

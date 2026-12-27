@@ -361,9 +361,9 @@ module Spec::Support::Deferred
               end
             end
           else
-            # :nocov:
+            # simplecov:disable
             pending 'Ruby 3.1 and below does not support unbounded ranges.'
-            # :nocov:
+            # simplecov:enable
           end
         end
 
@@ -827,9 +827,9 @@ module Spec::Support::Deferred
               end
             end
           else
-            # :nocov:
+            # simplecov:disable
             pending 'Ruby 3.1 and below does not support unbounded ranges.'
-            # :nocov:
+            # simplecov:enable
           end
         end
 
