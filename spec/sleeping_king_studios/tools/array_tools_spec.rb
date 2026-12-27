@@ -693,6 +693,17 @@ RSpec.describe SleepingKingStudios::Tools::ArrayTools do
         it 'returns the items joined by commas and the last value preceded ' \
            'by "or"' \
         do
+          expect(array_tools.humanize_list values, last_separator: ' or ')
+            .to be == expected
+        end
+      end
+
+      describe 'with :last_separator => ", or "' do
+        let(:expected) { "#{mapped[0...-1].join(', ')}, or #{mapped.last}" }
+
+        it 'returns the items joined by commas and the last value preceded ' \
+           'by "or"' \
+        do
           expect(array_tools.humanize_list values, last_separator: ', or ')
             .to be == expected
         end

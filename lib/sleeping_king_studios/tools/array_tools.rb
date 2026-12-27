@@ -445,12 +445,7 @@ module SleepingKingStudios::Tools
     )
       return [separator, last_separator] if size < 3
 
-      last_separator =
-        if last_separator =~ /\A,?\s*/
-          last_separator.sub(/\A,?\s*/, separator)
-        else
-          "#{separator}#{last_separator}"
-        end
+      last_separator = last_separator.sub(/\A,?\s*/, separator)
 
       [separator, last_separator]
     end

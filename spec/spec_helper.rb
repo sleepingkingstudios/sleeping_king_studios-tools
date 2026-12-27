@@ -7,7 +7,9 @@ require 'byebug'
 unless ENV['COVERAGE'] == 'false'
   require 'simplecov'
 
-  SimpleCov.start
+  SimpleCov.start do
+    remove_filter(%r{\A(test|features|spec|autotest)/})
+  end
 end
 
 # Isolated namespace for defining spec-only or transient objects.

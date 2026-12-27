@@ -150,16 +150,38 @@ RSpec.describe SleepingKingStudios::Tools::Toolbox::Inflector do
       include_examples 'should pluralize', 'winery', 'wineries'
     end
 
-    describe 'with "child"' do
-      include_examples 'should pluralize', 'child', 'children'
+    describe 'with an irregular word' do
+      describe 'with "child"' do
+        include_examples 'should pluralize', 'child', 'children'
+      end
+
+      describe 'with "person"' do
+        include_examples 'should pluralize', 'person', 'people'
+      end
     end
 
-    describe 'with "person"' do
-      include_examples 'should pluralize', 'person', 'people'
+    describe 'with an uncountable word' do
+      describe 'with "data"' do
+        it { expect(inflector.pluralize 'data').to be == 'data' }
+      end
     end
 
-    describe 'with "data"' do
-      it { expect(inflector.pluralize 'data').to be == 'data' }
+    describe 'with a word that does not match a pattern' do
+      # Disable the catch-all "add 's'" pluralization rule.
+      let(:rules) do
+        plural_rules =
+          described_class::Rules
+          .new
+          .send(:default_plural_rules)
+          .reject { |rule| rule.first == /$/ }
+
+        described_class::Rules.new(plural_rules:)
+      end
+      let(:constructor_options) { super().merge(rules:) }
+
+      describe 'with "errata"' do
+        it { expect(inflector.pluralize 'errata').to be == 'errata' }
+      end
     end
   end
 
@@ -218,16 +240,26 @@ RSpec.describe SleepingKingStudios::Tools::Toolbox::Inflector do
       include_examples 'should singularize', 'haloes', 'halo'
     end
 
-    describe 'with "children"' do
-      include_examples 'should singularize', 'children', 'child'
+    describe 'with an irregular word' do
+      describe 'with "children"' do
+        include_examples 'should singularize', 'children', 'child'
+      end
+
+      describe 'with "people"' do
+        include_examples 'should singularize', 'people', 'person'
+      end
     end
 
-    describe 'with "people"' do
-      include_examples 'should singularize', 'people', 'person'
+    describe 'with an uncountable word' do
+      describe 'with "data"' do
+        it { expect(inflector.singularize 'data').to be == 'data' }
+      end
     end
 
-    describe 'with "data"' do
-      it { expect(inflector.singularize 'data').to be == 'data' }
+    describe 'with a word that does not match a pattern' do
+      describe 'with "errata"' do
+        it { expect(inflector.singularize 'errata').to be == 'errata' }
+      end
     end
   end
 
