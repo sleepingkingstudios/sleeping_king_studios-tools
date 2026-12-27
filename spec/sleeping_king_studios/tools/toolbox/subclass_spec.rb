@@ -103,14 +103,7 @@ RSpec.describe SleepingKingStudios::Tools::Toolbox::Subclass do
         Object.new.extend SleepingKingStudios::Tools::Toolbox::Subclass # rubocop:disable RSpec/DescribedClass
       end
       let(:error_message) do
-        # simplecov:disable
-        if RUBY_VERSION >= '3.0'
-          'superclass must be an instance of Class (given an instance of ' \
-            'Object)'
-        else
-          'superclass must be a Class (Object given)'
-        end
-        # simplecov:enable
+        'superclass must be an instance of Class (given an instance of Object)'
       end
 
       it 'should raise an exception' do
@@ -124,14 +117,7 @@ RSpec.describe SleepingKingStudios::Tools::Toolbox::Subclass do
         Module.new.extend SleepingKingStudios::Tools::Toolbox::Subclass # rubocop:disable RSpec/DescribedClass
       end
       let(:error_message) do
-        # simplecov:disable
-        if RUBY_VERSION >= '3.0'
-          'superclass must be an instance of Class (given an instance of ' \
-            'Module)'
-        else
-          'superclass must be a Class (Module given)'
-        end
-        # simplecov:enable
+        'superclass must be an instance of Class (given an instance of Module)'
       end
 
       it 'should raise an exception' do
