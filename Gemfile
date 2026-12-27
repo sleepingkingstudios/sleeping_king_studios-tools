@@ -4,7 +4,7 @@ source 'https://rubygems.org'
 
 gemspec
 
-gem 'byebug', '~> 11.1'
+gem 'byebug', '>= 12', '< 14'
 gem 'readline' # Required for byebug in Ruby 4.0.
 
 group :development, :test do
@@ -22,10 +22,13 @@ end
 
 group :docs do
   gem 'bigdecimal', '~> 4.1'
-  gem 'logger', '~> 1.7'
-
   gem 'jekyll', '~> 4.3'
   gem 'jekyll-theme-dinky', '~> 0.2'
+  gem 'logger', '~> 1.7'
+
+  if RUBY_VERSION >= '4.1'
+    gem 'eventmachine', git: 'https://github.com/eventmachine/eventmachine'
+  end
 
   # Use Kramdown to parse GFM-dialect Markdown.
   gem 'kramdown-parser-gfm', '~> 1.1'
